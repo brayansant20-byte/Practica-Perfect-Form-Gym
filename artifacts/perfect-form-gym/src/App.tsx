@@ -606,9 +606,9 @@ function Home() {
             <input data-testid="input-academic-term" placeholder="2027B" />
           </label>
           <div className="logo-slot" data-testid="slot-institutional-logo">
-            ESPACIO PARA
+            {/* ESPACIO PARA */}
             <br />
-            LOGOTIPO INSTITUCIONAL
+            {/* LOGOTIPO INSTITUCIONAL */}
           </div>
         </div>
         <div className="copyright">

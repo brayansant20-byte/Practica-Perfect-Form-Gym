@@ -422,7 +422,7 @@ a { color: inherit; }
 .academic label {display:flex;flex-direction:column;gap:7px;font-size:8px;letter-spacing:.1em;text-transform:uppercase;}
 .academic input { min-width:0;background:none;border:0;border-bottom:1px solid #3b3935;color:#d0ccc5;padding:7px 0;font:10px var(--app-font-sans);outline:none; }
 .academic input:focus {border-color:var(--orange);}
-.logo-slot { height:56px;border:1px dashed #504d47;display:grid;place-items:center;font-size:8px;text-align:center;line-height:1.5;padding:5px; }
+.logo-slot { height:56px;border:1px dashed #504d47;display:grid;place-items:center;font-size:8px;text-align:center;line-height:1.5;padding:5px; background-image: url("/cucei.png"); background-repeat: no-repeat; background-position: center; background-size: contain;}
 .copyright { display:flex;justify-content:space-between;gap:20px;color:#77736d;font-size:9px;letter-spacing:.04em;padding-top:16px;border-top:1px solid #302e2b; }
 @keyframes rise { from {opacity:0;transform:translateY(20px)} to {opacity:1;transform:translateY(0)} }
 @media(max-width:800px) {
