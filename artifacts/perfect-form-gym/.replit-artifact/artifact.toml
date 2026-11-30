@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Perfect Form Gym"
+description = "Sitio oficial de Perfect Form Gym en San Pedro Tlaquepaque, con horarios, formas de pago, ubicación y contacto."
+version = "1.0.0"
+id = "artifacts/perfect-form-gym"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25649
+
+[services.development]
+run = "pnpm --filter @workspace/perfect-form-gym run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/perfect-form-gym", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/perfect-form-gym/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25649"
+BASE_PATH = "/"

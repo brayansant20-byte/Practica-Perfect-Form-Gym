@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: contact
+    description: Contact form submissions
 paths:
   /healthz:
     get:
@@ -24,6 +26,43 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /contact:
+    post:
+      operationId: submitContact
+      tags: [contact]
+      summary: Receive a contact message
+      description: Saves a validated contact request and reports whether an email notification was sent.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactSubmissionInput"
+      responses:
+        "201":
+          description: Contact message saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactSubmissionReceipt"
+        "400":
+          description: Invalid contact details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: Too many contact requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "500":
+          description: Contact message could not be saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +72,52 @@ components:
           type: string
       required:
         - status
+    ContactSubmissionInput:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          minLength: 3
+          maxLength: 100
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        phone:
+          type: string
+          minLength: 10
+          maxLength: 25
+          pattern: "^\\+?[0-9\\s-]+$"
+        message:
+          type: string
+          minLength: 10
+          maxLength: 2000
+      required:
+        - name
+        - email
+        - phone
+        - message
+    ContactSubmissionReceipt:
+      type: object
+      properties:
+        id:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+        emailStatus:
+          type: string
+          enum: [sent, not_configured, failed]
+      required:
+        - id
+        - createdAt
+        - emailStatus
+    ApiError:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
 
